@@ -1,0 +1,20 @@
+---
+trigger: glob
+globs: "frontend/**"
+description: Vue 3, TypeScript, Vite, and pure Tailwind CSS engineering rules for Mini-Dify.
+---
+
+# Frontend Vue 3, TypeScript & Tailwind Rules
+
+You MUST enforce these 10 executable rules for all Vue and TypeScript work under `frontend/` (and in chat-only Vue/TS drafts). Consult `specs/01-architecture.md` for HTTP, SSE, and auth contracts.
+
+1. **Use `<script setup lang="ts">` Exclusively**: Every component MUST use Vue 3 `<script setup lang="ts">`, strict TypeScript (`strict: true`, ZERO `any` or `@ts-ignore`), and typed `defineProps<...>()` / `defineEmits<...>()`. Code MUST NEVER use Options API, Mixins, or imperative DOM mutations.
+2. **Style with Pure Tailwind CSS Utilities Only**: All UI styling MUST use atomic Tailwind utility classes directly in `<template>`. You MUST NEVER install `shadcn/ui` or heavy UI component kits, and MUST NEVER add custom `<style>` blocks or `@apply` drift (define any required keyframes or theme tokens strictly in Tailwind config).
+3. **Mirror `internal/apperr` & Envelope Shape in `src/types/api.ts`**: `frontend/src/types/api.ts` MUST define `ApiEnvelope<T>` (`code`, `message`, `data: T | null`, `request_id`), OFFSET/cursor pagination types, and all 10 response/error code constants (`OK` + 9 error codes). Views and composables MUST NEVER hardcode raw error code strings.
+4. **Centralize HTTP Requests in One Typed Composable**: Every REST call MUST go through the shared API client in `src/composables/` to unwrap envelopes, map typed errors, and attach `X-Request-ID`, `X-Operator-ID` (mandatory on `/api/v1/admin/*` writes/runs), and `Authorization: Bearer` headers. `.vue` views MUST NEVER call raw `fetch` directly.
+5. **Use One Typed 7-Event SSE Consumer (`AbortController`-Managed)**: SSE streams MUST be consumed via a shared `fetch` + `ReadableStream` composable—MUST NEVER use browser `EventSource` (which lacks `POST` bodies and `Authorization` headers). The reader MUST handle strictly `token`, `tool_call_start`, `tool_call_result`, `step_snapshot`, `citations`, `done`, and `error`, MUST ignore `: keepalive` comments, MUST abort via `AbortController` on unmount/cancel, and MUST treat `done` and `error` as mutually exclusive terminal states.
+6. **Enforce Strict Read-Only Chat vs. Admin Separation**: `src/views/chat/` MUST remain strictly read-only—MUST NEVER mount provider, MCP, KB, agent, workflow, or API-key mutation controls, MUST NEVER call `/api/v1/admin/*`, and MUST NEVER prompt for `ADMIN_TOKEN`. All CRUD forms, JSON DAG editing, step I/O inspection, and run logs MUST live strictly under `src/views/admin/`.
+7. **Preserve Relative `/api/v1/*` Paths & `go:embed` Build Output**: All API calls MUST use relative `/api/v1/...` paths (MUST NEVER hardcode `localhost:8080` or LAN hostnames); development MUST rely on `vite.config.ts` dev proxy (`/api` → `:8080`) and production builds MUST preserve `build.outDir = '../backend/web/dist'` for single-binary embedding.
+8. **Protect Credentials & Write-Only Secrets in UI State**: Code MUST NEVER place `ADMIN_TOKEN` or Service API keys in URL query params, `console.log`, or unredacted error banners. Plaintext Service API keys MUST be shown strictly once in a copy-once creation dialog, and all other views MUST render only `has_api_key`, `api_key_hint`, or `key_prefix`.
+9. **Enforce Spec Bounds & Observability Indicators in UI**: Admin config tables MUST use OFFSET paging (`page * page_size <= 10000`) and `messages`/`execution_runs` MUST use cursor paging (`next_cursor`, `has_more`). Upload forms MUST validate `.md`/`.txt` + `<= 5MB` before upload, RAG forms MUST clamp `top_k` to `1..20`, and Chat/Admin views MUST visibly render `citations`, `io_truncated`, `AGENT_LOOP_LIMIT`, `MCP_TOOL_TIMEOUT`, and 5xx `request_id`s.
+10. **Verify Typecheck & Build Before Finishing**: Every view MUST render explicit loading, empty, and error states using minimal reactive state (`ref`/`computed` without redundant watchers), and you MUST run typecheck plus `npm run build` with zero errors before reporting done.
