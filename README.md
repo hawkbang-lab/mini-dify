@@ -70,7 +70,7 @@ Each article in the series has a dedicated Git tag so you can inspect the exact 
 | **Part 1.1** | You Are the Architect, AI Is the Execution Team: How I Stopped Vibe Coding with Spec-Driven Development | — | [Read on Medium](https://levelup.gitconnected.com/you-are-the-architect-ai-is-the-execution-team-how-i-stopped-vibe-coding-with-spec-driven-30db31cee840) |
 | **Part 1.2** | Why Vibe Coding Collapses at 5,000 Lines: Spec-Driven Development in Practice | — | [Read on Medium](https://medium.com/gitconnected/why-vibe-coding-collapses-at-5-000-lines-spec-driven-development-in-practice-8936dda96dd3) |
 | **Part 1.3** | Stop Prompting Code First: AI-Assisted Product Scoping | [`part-1.3`](https://github.com/hawkbang-lab/mini-dify/tree/part-1.3) | [Read on Medium](https://medium.com/gitconnected/stop-prompting-code-first-a-step-by-step-guide-to-ai-assisted-product-scoping-91989717d495) |
-| **Part 1.4** | L0–L5 Architecture, Fault-Tolerant Runtime/HTTP/SSE Contracts & 14-Table PostgreSQL + Dual-Qdrant Schema | [`part-1.4`](https://github.com/hawkbang-lab/mini-dify/tree/part-1.4) | *Coming soon* |
+| **Part 1.4** | L0–L5 Architecture, Fault-Tolerant Runtime/HTTP/SSE Contracts & 14-Table PostgreSQL + Dual-Qdrant Schema | [`part-1.4`](https://github.com/hawkbang-lab/mini-dify/tree/part-1.4) | [Read on Medium](https://medium.com/gitconnected/why-i-ditched-python-and-docker-for-a-native-go-vue-3-stack-to-build-an-ai-platform-a6e9f9664ea4)|
 | **Part 1.5** | Tool-Agnostic `AGENTS.md`, Path-Scoped `.agents/rules/`, Task-Triggered `.agents/skills/` & `provider-api.md` Contract | [`part-1.5`](https://github.com/hawkbang-lab/mini-dify/tree/part-1.5) | *Coming soon* |
 
 ## Inspect This Snapshot Locally
